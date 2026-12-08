@@ -18,6 +18,10 @@ Aplicación web para el proyecto final (Opción 2: ITLA Crush), desarrollada con
 ### Muro público (sin sesión)
 ![Muro público](docs/screenshots/muro-publico.png)
 
+### Crear cuenta e iniciar sesión
+![Crear cuenta](docs/screenshots/registro.jpg)
+![Iniciar sesión](docs/screenshots/login.jpg)
+
 ### Formulario de confesión
 ![Formulario de confesión](docs/screenshots/formulario-confesion.png)
 
