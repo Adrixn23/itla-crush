@@ -1,0 +1,28 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /usuarios/{userId} {
+      allow read: if true;
+      allow create: if request.auth != null
+        && request.auth.uid == userId
+        && request.resource.data.usuario is string
+        && request.resource.data.nombre is string
+        && request.resource.data.apellido is string;
+      allow update, delete: if request.auth != null && request.auth.uid == userId;
+    }
+
+    match /confesiones/{confesionId} {
+      allow read: if resource.data.esPublica == true || request.auth != null;
+      allow create: if request.auth != null
+        && request.resource.data.autorUid == request.auth.uid
+        && request.resource.data.destinatario is string
+        && request.resource.data.destinatario.size() > 0
+        && request.resource.data.cuerpo is string
+        && request.resource.data.cuerpo.size() > 0
+        && request.resource.data.esPublica is bool
+        && request.resource.data.esAnonima is bool;
+      allow update, delete: if request.auth != null
+        && resource.data.autorUid == request.auth.uid;
+    }
+  }
+}
