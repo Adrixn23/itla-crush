@@ -26,12 +26,13 @@ function MainLayout() {
         </section>
 
         {!isFirebaseConfigured && (
-          <div className="setup-alert" role="alert">
+          <div className="setup-alert" role="status">
             <AlertTriangle size={18} />
             <div>
-              <strong>Falta configurar Firebase.</strong> Copia{' '}
-              <code>.env.example</code> a <code>.env</code> y agrega las
-              credenciales de tu proyecto en Firebase Console.
+              <strong>Modo local activo (sin Firebase).</strong> Puedes probar
+              registro, inicio de sesión y confesiones ahora mismo (datos en
+              este navegador). Cuando tengas tu proyecto de Firebase, copia{' '}
+              <code>.env.example</code> a <code>.env</code> y agrega tus claves.
             </div>
           </div>
         )}

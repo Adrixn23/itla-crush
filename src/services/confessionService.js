@@ -7,7 +7,11 @@ import {
   serverTimestamp,
   where,
 } from 'firebase/firestore';
-import { db } from '../firebase/config';
+import { db, isFirebaseConfigured } from '../firebase/config';
+import {
+  localCreateConfession,
+  subscribeLocalConfessions,
+} from './localStore';
 
 function mapSnapshot(snapshot) {
   return snapshot.docs
@@ -23,7 +27,9 @@ function mapSnapshot(snapshot) {
 }
 
 export function subscribePublicConfessions(onData, onError) {
-  if (!db) return () => {};
+  if (!isFirebaseConfigured || !db) {
+    return subscribeLocalConfessions(true, onData);
+  }
 
   const q = query(
     collection(db, 'confesiones'),
@@ -38,7 +44,9 @@ export function subscribePublicConfessions(onData, onError) {
 }
 
 export function subscribeAllConfessions(onData, onError) {
-  if (!db) return () => {};
+  if (!isFirebaseConfigured || !db) {
+    return subscribeLocalConfessions(false, onData);
+  }
 
   const q = query(collection(db, 'confesiones'), orderBy('createdAt', 'desc'));
 
@@ -57,8 +65,16 @@ export async function createConfession({
   autorUsuario,
   autorUid,
 }) {
-  if (!db) {
-    throw new Error('Firebase no está configurado en el archivo .env');
+  if (!isFirebaseConfigured || !db) {
+    localCreateConfession({
+      destinatario,
+      cuerpo,
+      esAnonima,
+      esPublica,
+      autorUsuario,
+      autorUid,
+    });
+    return;
   }
 
   const cleanRecipient = destinatario.trim();

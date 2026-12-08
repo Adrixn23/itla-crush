@@ -13,7 +13,14 @@ import {
   setDoc,
   where,
 } from 'firebase/firestore';
-import { auth, db } from '../firebase/config';
+import { auth, db, isFirebaseConfigured } from '../firebase/config';
+import {
+  localGetProfile,
+  localGetUsers,
+  localLogin,
+  localLogout,
+  localRegister,
+} from './localStore';
 
 const EMAIL_DOMAIN = 'itlacrush.local';
 
@@ -26,8 +33,8 @@ function toAuthEmail(usuario) {
 }
 
 export async function registerUser({ usuario, clave, nombre, apellido }) {
-  if (!auth || !db) {
-    throw new Error('Firebase no está configurado en el archivo .env');
+  if (!isFirebaseConfigured || !auth || !db) {
+    return localRegister({ usuario, clave, nombre, apellido });
   }
 
   const cleanUser = usuario.trim();
@@ -74,8 +81,8 @@ export async function registerUser({ usuario, clave, nombre, apellido }) {
 }
 
 export async function loginUser({ usuario, clave }) {
-  if (!auth) {
-    throw new Error('Firebase no está configurado en el archivo .env');
+  if (!isFirebaseConfigured || !auth) {
+    return localLogin({ usuario, clave });
   }
 
   const credential = await signInWithEmailAndPassword(
@@ -88,19 +95,27 @@ export async function loginUser({ usuario, clave }) {
 }
 
 export async function logoutUser() {
-  if (!auth) return;
+  if (!isFirebaseConfigured || !auth) {
+    localLogout();
+    return;
+  }
   await signOut(auth);
 }
 
 export async function getUserProfile(uid) {
-  if (!db || !uid) return null;
+  if (!uid) return null;
+  if (!isFirebaseConfigured || !db) {
+    return localGetProfile(uid);
+  }
   const snapshot = await getDoc(doc(db, 'usuarios', uid));
   if (!snapshot.exists()) return null;
   return { uid: snapshot.id, ...snapshot.data() };
 }
 
 export async function getRegisteredUsers() {
-  if (!db) return [];
+  if (!isFirebaseConfigured || !db) {
+    return localGetUsers();
+  }
   const snapshot = await getDocs(collection(db, 'usuarios'));
   const users = snapshot.docs.map((item) => ({
     uid: item.id,

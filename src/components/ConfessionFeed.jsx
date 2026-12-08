@@ -17,10 +17,6 @@ export default function ConfessionFeed({ onOpenAuth }) {
   const [search, setSearch] = useState('');
 
   useEffect(() => {
-    if (!isFirebaseConfigured) {
-      setLoading(false);
-      return;
-    }
     if (authLoading) return;
 
     setLoading(true);
@@ -117,7 +113,7 @@ export default function ConfessionFeed({ onOpenAuth }) {
         </div>
       </div>
 
-      {!user && isFirebaseConfigured && (
+      {!user && (
         <div className="private-banner">
           <div className="private-banner-copy">
             <Lock size={17} />
