@@ -1,42 +1,37 @@
 # ITLA Crush
 
-Aplicación web de declaraciones y confesiones estudiantiles desarrollada con **JavaScript (ES6)**, **React** y **Firebase** (Authentication + Cloud Firestore) para el proyecto final de Programación Web.
+**Estudiante:** Adrian Francisco Brito Nelkitts  
+**Matrícula:** 20251150  
+**Materia:** Programación Web  
 
-## Funcionalidades
+Aplicación web para el proyecto final (Opción 2: ITLA Crush), desarrollada con **JavaScript (ES6)**, **React** y **Firebase** (Authentication + Cloud Firestore).
 
-- **Muro público:** cualquier visitante puede leer las declaraciones marcadas como públicas sin iniciar sesión.
-- **Declaraciones privadas:** al iniciar sesión se desbloquean también las declaraciones privadas.
-- **Registro e inicio de sesión:** registro con `usuario`, `clave`, `nombre` y `apellido` (las credenciales se gestionan con Firebase Auth y el perfil se guarda en Firestore).
-- **Publicar confesión:**
-  - Elección de autoría (anónima o mostrando el usuario del autor).
-  - Combobox de destinatario con todos los usuarios registrados y la opción `OTRO` al final para escribir el nombre manualmente.
-  - Checkbox `Declaración pública` marcado por defecto.
-  - Campo obligatorio para el cuerpo de la declaración.
+## Qué hace
 
-## Configuración local
+- **Muro público:** cualquier visitante puede leer las declaraciones públicas sin iniciar sesión.
+- **Muro privado:** al iniciar sesión se muestran también las declaraciones privadas, con filtros y búsqueda.
+- **Cuentas de usuario:** registro e inicio de sesión con `usuario`, `clave`, `nombre` y `apellido`.
+- **Confesiones:** permite publicar de forma anónima o con tu usuario, elegir el destinatario desde la lista de usuarios registrados (u `OTRO` para escribirlo manualmente) y marcar si la declaración es pública o privada.
+
+## Capturas
+
+### Muro público (sin sesión)
+![Muro público](docs/screenshots/muro-publico.png)
+
+### Formulario de confesión
+![Formulario de confesión](docs/screenshots/formulario-confesion.png)
+
+### Muro autenticado y publicación
+![Muro autenticado](docs/screenshots/muro-autenticado.png)
+
+## Cómo correrlo
 
 1. Instala las dependencias:
    ```bash
    npm install
    ```
-
-2. Crea un proyecto en [Firebase Console](https://console.firebase.google.com/):
-   - Habilita **Authentication** (proveedor *Email/Password*).
-   - Crea una base de datos **Cloud Firestore**.
-   - Copia las reglas de `firestore.rules` en la pestaña *Rules* de Firestore.
-
-3. Copia `.env.example` a `.env` y coloca las credenciales de tu app web de Firebase:
-   ```bash
-   cp .env.example .env
-   ```
-
-4. Inicia el servidor de desarrollo:
+2. Crea tu archivo `.env` a partir de `.env.example` con las credenciales de Firebase (si se deja vacío, funciona en modo local con `localStorage`).
+3. Inicia el proyecto:
    ```bash
    npm run dev
    ```
-
-## Scripts
-
-- `npm run dev` — levanta Vite en modo desarrollo.
-- `npm run build` — genera el bundle de producción en `dist/`.
-- `npm run preview` — previsualiza el build de producción.
